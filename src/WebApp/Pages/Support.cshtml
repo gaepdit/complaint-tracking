@@ -5,11 +5,16 @@
     ViewData["Title"] = "Support";
 }
 
-<h1>Complaint Tracking System @ViewData["Title"]</h1>
+<h1>Complaint Tracking System Support</h1>
 
 <p>
     For general support and policy questions, contact
     <a href="mailto:@AppSettings.Support.CustomerSupportEmail">@AppSettings.Support.CustomerSupportEmail</a>.
+</p>
+
+<p>
+    For technical support, please
+    <a href="@AppSettings.Support.TechnicalSupportSite" target="_blank" rel="noopener">open a support ticket</a>.
 </p>
 
 <ul>
@@ -27,17 +32,13 @@
             </p>
         </li>
     }
-    <li><p>
-            <a href="@AppSettings.Support.TechnicalSupportSite" target="_blank" rel="noopener">Technical support
-                site</a></p>
-    </li>
 
     <li><p><a href="~/api-docs/index.html" target="_blank">API documentation</a></p></li>
 </ul>
 
 <div class="callout callout-info">
     <small>
-        The Complaint Tracking System was developed by Georgia EPD-IT.<br />
+        This application was developed by Georgia EPD-IT.<br />
         @if (!string.IsNullOrEmpty(AppSettings.Version))
         {
             @:Current version: <em>@AppSettings.Version</em>
