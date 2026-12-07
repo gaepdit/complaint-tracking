@@ -1,6 +1,7 @@
 ﻿using Cts.AppServices.Utilities;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 using System.Text.Json.Serialization;
 
 namespace Cts.AppServices.ComplaintActions.Dto;
@@ -60,12 +61,12 @@ public record ActionSearchDto
         { nameof(Sort), Sort.ToString() },
         { nameof(ActionType), ActionType?.ToString() },
         { nameof(DeletedStatus), DeletedStatus?.ToString() },
-        { nameof(DateFrom), DateFrom?.ToString(DateTimeFormats.RouteValue) },
-        { nameof(DateTo), DateTo?.ToString(DateTimeFormats.RouteValue) },
+        { nameof(DateFrom), DateFrom?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
+        { nameof(DateTo), DateTo?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
         { nameof(EnteredBy), EnteredBy },
         { nameof(Office), Office?.ToString() },
-        { nameof(EnteredFrom), EnteredFrom?.ToString(DateTimeFormats.RouteValue) },
-        { nameof(EnteredTo), EnteredTo?.ToString(DateTimeFormats.RouteValue) },
+        { nameof(EnteredFrom), EnteredFrom?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
+        { nameof(EnteredTo), EnteredTo?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
         { nameof(Investigator), Investigator },
         { nameof(Comments), Comments },
         { nameof(Concern), Concern?.ToString() },

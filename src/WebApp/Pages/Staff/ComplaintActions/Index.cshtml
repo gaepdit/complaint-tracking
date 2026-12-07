@@ -32,7 +32,7 @@
                         <div class="col-md mb-3">
                             <div class="form-floating">
                                 <select asp-for="Spec.DeletedStatus" name="@nameof(Model.Spec.DeletedStatus)"
-                                        asp-items="Html.GetEnumSelectList<SearchDeleteStatus>()" class="form-select"
+                                        asp-items="@Html.GetEnumSelectList<SearchDeleteStatus>()" class="form-select"
                                         aria-describedby="DeletedStatusHelpBlock">
                                     <option value="">@SelectOptions.SelectNotDeleted</option>
                                 </select>
@@ -140,7 +140,7 @@
                     <div class="col-auto d-print-none ms-2">
                         <a asp-page="DownloadSearch" asp-all-route-data="Model.Spec.AsRouteValues()"
                            class="btn btn-sm btn-outline-secondary icon-link">
-                            <svg class="bi">
+                            <svg class="bi" aria-hidden="true">
                                 <use href="@Url.Content("~/images/app-icons.svg")#app-icon-download"></use>
                             </svg> Download search results
                         </a>
@@ -151,7 +151,7 @@
 
         @if (Model.SearchResults.TotalCount == 0)
         {
-            <p class="lead text-info">No matching results found.</p>
+            <p class="lead text-info-emphasis">No matching results found.</p>
         }
         else
         {

@@ -1,5 +1,6 @@
 ﻿using Cts.AppServices.Utilities;
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 
 namespace Cts.AppServices.Complaints.QueryDto;
 
@@ -109,11 +110,11 @@ public record ComplaintSearchDto : IBasicSearchDisplay
         { nameof(Sort), Sort.ToString() },
         { nameof(Status), Status?.ToString() },
         { nameof(DeletedStatus), DeletedStatus?.ToString() },
-        { nameof(ClosedFrom), ClosedFrom?.ToString(DateTimeFormats.RouteValue) },
-        { nameof(ClosedTo), ClosedTo?.ToString(DateTimeFormats.RouteValue) },
+        { nameof(ClosedFrom), ClosedFrom?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
+        { nameof(ClosedTo), ClosedTo?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
         { nameof(Attachments), Attachments?.ToString() },
-        { nameof(ReceivedFrom), ReceivedFrom?.ToString(DateTimeFormats.RouteValue) },
-        { nameof(ReceivedTo), ReceivedTo?.ToString(DateTimeFormats.RouteValue) },
+        { nameof(ReceivedFrom), ReceivedFrom?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
+        { nameof(ReceivedTo), ReceivedTo?.ToString(DateTimeFormats.RouteValue, CultureInfo.InvariantCulture) },
         { nameof(ReceivedBy), ReceivedBy },
         { nameof(CallerName), CallerName },
         { nameof(Represents), Represents },

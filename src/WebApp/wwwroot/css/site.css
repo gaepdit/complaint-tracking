@@ -164,8 +164,13 @@ html:not([data-bs-theme="dark"]) .btn-outline-info {
     padding: 1rem 1.5rem;
     position: absolute;
     top: -4.2rem;
-    transition: all 0.2s ease-in-out;
     z-index: 2002;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .skip-nav {
+        transition: top 0.2s ease-in-out;
+    }
 }
 
 .skip-nav:focus {
@@ -309,6 +314,18 @@ footer a[target]::after, a[target].no-external-link::after {
 
 /* Banner for test site
 -------------------------------------------------- */
+@property --banner {
+    initial-value: 0px;
+    syntax: "<length>";
+    inherits: false;
+}
+
+@keyframes banner {
+    to {
+        --banner: 20px;
+    }
+}
+
 .banner-test-site {
     position: fixed;
     width: 100%;
@@ -325,6 +342,13 @@ footer a[target]::after, a[target].no-external-link::after {
     background: repeating-linear-gradient(135deg, hsl(50, 90%, 64%), hsl(50, 90%, 64%) 10px, hsl(50, 100%, 75%) 10px, hsl(50, 100%, 75%) 20px);
     box-shadow: 0 3px 7px oklch(0.65 0.13 90.74 / 0.4);
     padding: 1px 0;
+    animation: banner 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-test-site {
+        animation: none;
+    }
 }
 
 .banner-test-site ~ header {
@@ -505,7 +529,6 @@ svg:not(:root) {
     position: relative;
     border: 2px dashed #007bff;
     border-radius: 5px;
-    transition: all 0.3s ease;
     overflow: hidden;
     background-color: rgba(0, 123, 255, 0.1);
     min-height: 200px;

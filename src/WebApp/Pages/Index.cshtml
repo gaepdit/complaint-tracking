@@ -71,7 +71,7 @@
                     <div class="col-md mb-3">
                         <div class="form-floating">
                             <select asp-for="Spec.Status" name="@nameof(Model.Spec.Status)"
-                                    asp-items="Html.GetEnumSelectList<PublicSearchStatus>()" class="form-select">
+                                    asp-items="@Html.GetEnumSelectList<PublicSearchStatus>()" class="form-select">
                                 <option value="">@SelectOptions.SelectTextAny</option>
                             </select>
                             <label asp-for="Spec.Status" class="form-label"></label>
@@ -80,7 +80,7 @@
                     <div class="col-md mb-3">
                         <div class="form-floating">
                             <select asp-for="Spec.Concern" name="@nameof(Model.Spec.Concern)"
-                                    asp-items="Model.ConcernsSelectList" class="form-select">
+                                    asp-items="@Model.ConcernsSelectList" class="form-select">
                                 <option value="">@SelectOptions.SelectTextAny</option>
                             </select>
                             <label asp-for="Spec.Concern" class="form-label"></label>
@@ -173,7 +173,7 @@
 
         @if (Model.SearchResults.TotalCount == 0)
         {
-            <p class="lead text-info">No matching results found.</p>
+            <p class="lead text-info-emphasis">No matching results found.</p>
         }
         else
         {

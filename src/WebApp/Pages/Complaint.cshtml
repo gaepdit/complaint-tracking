@@ -2,6 +2,7 @@
 @using Cts.AppServices.Utilities
 @using Cts.WebApp.Pages.Shared.DisplayTemplates
 @using GaEpd.AppLibrary.Extensions
+@using System.Globalization
 @model ComplaintModel
 @{
     ViewData["Title"] = $"Complaint ID {Model.Id}";
@@ -19,7 +20,7 @@
             <div class="col-auto d-print-none ms-2">
                 <a asp-page="/Staff/Complaints/Details" asp-route-id="@Model.Id" 
                    class="link-underline link-underline-opacity-25 link-underline-opacity-100-hover link-offset-2">
-                    <svg class="bi me-2">
+                    <svg class="bi me-2" aria-hidden="true">
                         <use href="@Url.Content("~/images/app-icons.svg")#app-icon-person-badge"></use>
                     </svg>View staff copy
                 </a>
@@ -30,7 +31,7 @@
 
 <p>
     <small class="text-body-secondary">Report
-        generated @(DateTime.Now.ToString(DateTimeFormats.LongDateTimeFormat)).</small>
+        generated @(DateTime.Now.ToString(DateTimeFormats.LongDateTimeFormat, CultureInfo.InvariantCulture)).</small>
 </p>
 
 @if (!Model.Item.ComplaintClosed)

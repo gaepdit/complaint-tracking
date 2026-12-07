@@ -1,6 +1,7 @@
 @page "{handler?}"
 @using Cts.WebApp.Pages.Shared.DisplayTemplates
 @using GaEpd.AppLibrary.Extensions
+@using System.Globalization
 @model ReportingIndexModel
 
 @if (Model.CurrentReport == ReportingIndexModel.Menu)
@@ -30,9 +31,12 @@ else
     ViewData["Title"] = $"Report: {Model.ReportTitle[Model.CurrentReport]}";
 
     <p class="d-print-none">
-        <a asp-page="Index" class="lead link-offset-2"><svg class="bi me-2">
+        <a asp-page="Index" class="lead link-offset-2">
+            <svg class="bi me-2" aria-label="Return To">
                 <use href="@Url.Content("~/images/app-icons.svg")#app-icon-arrow-90deg-up"></use>
-            </svg>CTS Reports</a>
+            </svg>
+            CTS Reports
+        </a>
     </p>
     <h1 id="table-description">Report: @Model.ReportTitle[Model.CurrentReport]</h1>
 
@@ -246,16 +250,16 @@ else
                                     @office.OfficeName
                                 </a>
                             </th>
-                            <td class="text-end">@office.TotalComplaintsCount?.ToString("N0")</td>
-                            <td class="text-end">@office.AverageDaysToClosure?.ToString("N1")</td>
+                            <td class="text-end">@office.TotalComplaintsCount?.ToString("N0", CultureInfo.InvariantCulture)</td>
+                            <td class="text-end">@office.AverageDaysToClosure?.ToString("N1", CultureInfo.InvariantCulture)</td>
                         </tr>
                     }
                     </tbody>
                     <tfoot class="table-group-divider">
                     <tr>
                         <th scope="row">Total</th>
-                        <td class="text-end">@Model.OfficeReportsTotalComplaints?.ToString("N0")</td>
-                        <td class="text-end">@Model.OfficeReportsTotalAvgDaysToClosure?.ToString("N1")</td>
+                        <td class="text-end">@Model.OfficeReportsTotalComplaints?.ToString("N0", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">@Model.OfficeReportsTotalAvgDaysToClosure?.ToString("N1", CultureInfo.InvariantCulture)</td>
                     </tr>
                     </tfoot>
                 </table>
