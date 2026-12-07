@@ -13,7 +13,6 @@
         <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect"/>
         <PackageReference Include="Microsoft.Identity.Web" />
         <PackageReference Include="SixLabors.ImageSharp" />
-        <PackageReference Include="System.Security.Cryptography.Xml" />
     </ItemGroup>
 
     <ItemGroup>
