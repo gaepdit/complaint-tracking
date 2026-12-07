@@ -1,3 +1,4 @@
 ﻿@using Cts.AppServices.Utilities
+@using System.Globalization
 @model DateOnly
-@Model.ToString(DateTimeFormats.LongDateFormat)
+@Model.ToString(DateTimeFormats.LongDateFormat, CultureInfo.InvariantCulture)

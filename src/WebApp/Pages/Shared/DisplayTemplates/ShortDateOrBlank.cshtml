@@ -1,6 +1,8 @@
 @using Cts.AppServices.Utilities
+@using System.Globalization
 @model DateTimeOffset?
 @if (Model != null)
 {
-    <span class="text-nowrap">@Model.Value.ToString(DateTimeFormats.ShortDateFormat)</span>
+    <span
+        class="text-nowrap">@Model.Value.ToString(DateTimeFormats.ShortDateFormat, CultureInfo.InvariantCulture)</span>
 }

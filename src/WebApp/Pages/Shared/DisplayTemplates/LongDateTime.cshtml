@@ -1,3 +1,4 @@
 ﻿@using Cts.AppServices.Utilities
+@using System.Globalization
 @model DateTimeOffset
-@Model.ToString(DateTimeFormats.LongDateTimeFormat)
+@Model.ToString(DateTimeFormats.LongDateTimeFormat, CultureInfo.InvariantCulture)

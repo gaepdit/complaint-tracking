@@ -1,3 +1,4 @@
 @using Cts.AppServices.Utilities
+@using System.Globalization
 @model DateOnly?
-@Model?.ToString(DateTimeFormats.ShortDateFormat)
+@Model?.ToString(DateTimeFormats.ShortDateFormat, CultureInfo.InvariantCulture)

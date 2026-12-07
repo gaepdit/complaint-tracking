@@ -1,6 +1,7 @@
 @page "{handler?}"
 @using Cts.WebApp.Pages.Shared.DisplayTemplates
 @using GaEpd.AppLibrary.Extensions
+@using System.Globalization
 @model ReportingIndexModel
 
 @if (Model.CurrentReport == ReportingIndexModel.Menu)
@@ -249,16 +250,16 @@ else
                                     @office.OfficeName
                                 </a>
                             </th>
-                            <td class="text-end">@office.TotalComplaintsCount?.ToString("N0")</td>
-                            <td class="text-end">@office.AverageDaysToClosure?.ToString("N1")</td>
+                            <td class="text-end">@office.TotalComplaintsCount?.ToString("N0", CultureInfo.InvariantCulture)</td>
+                            <td class="text-end">@office.AverageDaysToClosure?.ToString("N1", CultureInfo.InvariantCulture)</td>
                         </tr>
                     }
                     </tbody>
                     <tfoot class="table-group-divider">
                     <tr>
                         <th scope="row">Total</th>
-                        <td class="text-end">@Model.OfficeReportsTotalComplaints?.ToString("N0")</td>
-                        <td class="text-end">@Model.OfficeReportsTotalAvgDaysToClosure?.ToString("N1")</td>
+                        <td class="text-end">@Model.OfficeReportsTotalComplaints?.ToString("N0", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">@Model.OfficeReportsTotalAvgDaysToClosure?.ToString("N1", CultureInfo.InvariantCulture)</td>
                     </tr>
                     </tfoot>
                 </table>

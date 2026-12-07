@@ -2,6 +2,7 @@
 @using Cts.AppServices.Utilities
 @using Cts.WebApp.Pages.Shared.DisplayTemplates
 @using GaEpd.AppLibrary.Extensions
+@using System.Globalization
 @model ComplaintModel
 @{
     ViewData["Title"] = $"Complaint ID {Model.Id}";
@@ -30,7 +31,7 @@
 
 <p>
     <small class="text-body-secondary">Report
-        generated @(DateTime.Now.ToString(DateTimeFormats.LongDateTimeFormat)).</small>
+        generated @(DateTime.Now.ToString(DateTimeFormats.LongDateTimeFormat, CultureInfo.InvariantCulture)).</small>
 </p>
 
 @if (!Model.Item.ComplaintClosed)
