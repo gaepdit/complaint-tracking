@@ -10,8 +10,8 @@ public class SearchSpec
     private IComplaintRepository _repository;
 
     [SetUp]
-    public void SetUp() =>
-        _repository = RepositoryHelper.CreateRepositoryHelper().GetComplaintRepository();
+    public async Task SetUp() =>
+        _repository = (await RepositoryHelper.CreateRepositoryHelperAsync()).GetComplaintRepository();
 
     [TearDown]
     public void TearDown() => _repository.Dispose();
@@ -150,7 +150,7 @@ public class SearchSpec
     [Platform("Win")]
     public async Task ClosedDateSpec_ReturnsFilteredList()
     {
-        await using var repository = RepositoryHelper.CreateSqlServerRepositoryHelper(this).GetComplaintRepository();
+        await using var repository = (await RepositoryHelper.CreateRepositoryHelperAsync()).GetComplaintRepository();
 
         var referenceItem = ComplaintData.GetComplaints.First(e => e is { ComplaintClosed: true, IsDeleted: false });
 
@@ -184,7 +184,7 @@ public class SearchSpec
     [Platform("Win")]
     public async Task ReceivedDateSpec_ReturnsFilteredList()
     {
-        await using var repository = RepositoryHelper.CreateSqlServerRepositoryHelper(this).GetComplaintRepository();
+        await using var repository = (await RepositoryHelper.CreateRepositoryHelperAsync()).GetComplaintRepository();
 
         var referenceItem = ComplaintData.GetComplaints.First(e => !e.IsDeleted);
 

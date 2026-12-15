@@ -102,7 +102,7 @@ public static class DataPersistence
             else
                 await migrationContext.Database.EnsureCreatedAsync();
 
-            DbSeedDataHelpers.SeedAllData(migrationContext);
+            await migrationContext.SeedAllDataAsync();
         }
         else
         {

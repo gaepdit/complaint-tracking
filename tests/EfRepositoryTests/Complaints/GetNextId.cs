@@ -7,7 +7,8 @@ public class GetNextId
     private IComplaintRepository _repository;
 
     [SetUp]
-    public void SetUp() => _repository = RepositoryHelper.CreateRepositoryHelper().GetComplaintRepository();
+    public async Task SetUp() =>
+        _repository = (await RepositoryHelper.CreateRepositoryHelperAsync()).GetComplaintRepository();
 
     [TearDown]
     public void TearDown() => _repository.Dispose();

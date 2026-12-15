@@ -8,7 +8,8 @@ public class GetActiveStaffMembersList
     private IOfficeRepository _repository;
 
     [SetUp]
-    public void SetUp() => _repository = RepositoryHelper.CreateRepositoryHelper().GetOfficeRepository();
+    public async Task SetUp() =>
+        _repository = (await RepositoryHelper.CreateRepositoryHelperAsync()).GetOfficeRepository();
 
     [TearDown]
     public void TearDown() => _repository.Dispose();

@@ -12,9 +12,9 @@ public class PublicSearchSpec
     private Complaint _referenceItem;
 
     [SetUp]
-    public void SetUp()
+    public async Task SetUp()
     {
-        _repository = RepositoryHelper.CreateSqlServerRepositoryHelper(this).GetComplaintRepository();
+        _repository = (await RepositoryHelper.CreateRepositoryHelperAsync()).GetComplaintRepository();
         _referenceItem = ComplaintData.GetComplaints
             .Single(e => e.ComplaintNature == "PublicSearchSpec complaint nature reference");
     }
@@ -229,7 +229,7 @@ public class PublicSearchSpec
         // Arrange
         var spec = new ComplaintPublicSearchDto { PostalCode = _referenceItem.SourceAddress!.PostalCode };
         var predicate = ComplaintFilters.PublicSearchPredicate(spec);
-        await using var repository = RepositoryHelper.CreateRepositoryHelper().GetComplaintRepository();
+        await using var repository = (await RepositoryHelper.CreateRepositoryHelperAsync()).GetComplaintRepository();
 
         var expected = ComplaintData.GetComplaints
             .Where(e => e.SourceAddress != null

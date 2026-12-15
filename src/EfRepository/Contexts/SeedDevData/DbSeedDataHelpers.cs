@@ -5,14 +5,14 @@ namespace Cts.EfRepository.Contexts.SeedDevData;
 
 public static class DbSeedDataHelpers
 {
-    public static void SeedAllData(this AppDbContext context)
+    public static async Task SeedAllDataAsync(this AppDbContext context, CancellationToken token = default)
     {
         ClearAllStaticData();
-        SeedActionTypeData(context);
-        SeedConcernData(context);
-        SeedOfficeData(context);
-        SeedIdentityData(context);
-        SeedComplaintData(context);
+        await SeedActionTypeData(context, token).ConfigureAwait(false);
+        await SeedConcernData(context, token).ConfigureAwait(false);
+        await SeedOfficeData(context, token).ConfigureAwait(false);
+        await SeedIdentityData(context, token).ConfigureAwait(false);
+        await SeedComplaintData(context, token).ConfigureAwait(false);
     }
 
     private static void ClearAllStaticData()
@@ -27,73 +27,74 @@ public static class DbSeedDataHelpers
         UserData.ClearData();
     }
 
-    private static void SeedActionTypeData(AppDbContext context)
+    private static async Task SeedActionTypeData(AppDbContext context, CancellationToken token)
     {
-        if (context.ActionTypes.Any()) return;
+        if (await context.ActionTypes.AnyAsync(token).ConfigureAwait(false)) return;
         context.ActionTypes.AddRange(ActionTypeData.GetActionTypes);
-        context.SaveChanges();
+        await context.SaveChangesAsync(token).ConfigureAwait(false);
     }
 
-    private static void SeedComplaintData(AppDbContext context)
+    private static async Task SeedComplaintData(AppDbContext context, CancellationToken token)
     {
-        if (context.Complaints.Any()) return;
+        if (await context.Complaints.AnyAsync(token).ConfigureAwait(false)) return;
 
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.BeginTransaction();
-            context.Database.ExecuteSqlRaw("SET IDENTITY_INSERT Complaints ON");
+            await context.Database.BeginTransactionAsync(token).ConfigureAwait(false);
+            await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT Complaints ON", token).ConfigureAwait(false);
         }
 
         context.Complaints.AddRange(ComplaintData.GetComplaints);
-        context.SaveChanges();
+        await context.SaveChangesAsync(token).ConfigureAwait(false);
 
         if (context.Database.ProviderName == AppDbContext.SqlServerProvider)
         {
-            context.Database.ExecuteSqlRaw("SET IDENTITY_INSERT Complaints OFF");
-            context.Database.CommitTransaction();
+            await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT Complaints OFF", token)
+                .ConfigureAwait(false);
+            await context.Database.CommitTransactionAsync(token).ConfigureAwait(false);
         }
 
-        if (!context.Attachments.Any())
+        if (!await context.Attachments.AnyAsync(token).ConfigureAwait(false))
             context.Attachments.AddRange(AttachmentData.GetAttachments);
-        if (!context.ComplaintActions.Any())
+        if (!await context.ComplaintActions.AnyAsync(token).ConfigureAwait(false))
             context.ComplaintActions.AddRange(ComplaintActionData.GetComplaintActions);
-        if (!context.ComplaintTransitions.Any())
+        if (!await context.ComplaintTransitions.AnyAsync(token).ConfigureAwait(false))
             context.ComplaintTransitions.AddRange(ComplaintTransitionData.GetComplaintTransitions);
 
-        context.SaveChanges();
+        await context.SaveChangesAsync(token).ConfigureAwait(false);
     }
 
-    private static void SeedConcernData(AppDbContext context)
+    private static async Task SeedConcernData(AppDbContext context, CancellationToken token)
     {
-        if (context.Concerns.Any()) return;
+        if (await context.Concerns.AnyAsync(token).ConfigureAwait(false)) return;
         context.Concerns.AddRange(ConcernData.GetConcerns);
-        context.SaveChanges();
+        await context.SaveChangesAsync(token).ConfigureAwait(false);
     }
 
-    private static void SeedOfficeData(AppDbContext context)
+    private static async Task SeedOfficeData(AppDbContext context, CancellationToken token)
     {
-        if (context.Offices.Any()) return;
+        if (await context.Offices.AnyAsync(token).ConfigureAwait(false)) return;
         context.Offices.AddRange(OfficeData.GetOffices);
-        context.SaveChanges();
+        await context.SaveChangesAsync(token).ConfigureAwait(false);
     }
 
-    private static void SeedIdentityData(AppDbContext context)
+    private static async Task SeedIdentityData(AppDbContext context, CancellationToken token)
     {
         // Seed Users
         var users = UserData.GetUsers.ToList();
-        if (!context.Users.Any()) context.Users.AddRange(users);
+        if (!await context.Users.AnyAsync(token).ConfigureAwait(false)) context.Users.AddRange(users);
 
         // Seed Roles
         var roles = UserData.GetRoles.ToList();
-        if (!context.Roles.Any()) context.Roles.AddRange(roles);
+        if (!await context.Roles.AnyAsync(token).ConfigureAwait(false)) context.Roles.AddRange(roles);
 
         // Seed Office Assignor data
-        var offices = context.Offices.ToList();
+        var offices = await context.Offices.ToListAsync(token).ConfigureAwait(false);
         offices[0].Assignor = users[0];
         offices[1].Assignor = users[1];
         offices[2].Assignor = users[2];
         offices[3].Assignor = users[0];
 
-        context.SaveChanges();
+        await context.SaveChangesAsync(token).ConfigureAwait(false);
     }
 }

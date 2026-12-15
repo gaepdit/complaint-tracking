@@ -1,22 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <ItemGroup>
-        <PackageReference Include="EfCore.TestSupport" />
-        <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" />
-        <PackageReference Include="System.Security.Cryptography.Xml" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
     </ItemGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\EfRepository\EfRepository.csproj" />
         <ProjectReference Include="..\..\src\TestData\TestData.csproj" />
     </ItemGroup>
-
-    <ItemGroup>
-        <None Update="appsettings.json" CopyToOutputDirectory="Always" />
-    </ItemGroup>
-
-    <Target Name="CopyTestSettings" AfterTargets="AfterBuild">
-        <!-- This <Target> element can be removed if the following issue gets fixed: -->
-        <!-- https://github.com/JonPSmith/EfCore.TestSupport/issues/62 -->
-        <Copy SourceFiles="appsettings.json" DestinationFolder="$(MSBuildThisFileDirectory)../../_artifacts" />
-    </Target>
 </Project>
