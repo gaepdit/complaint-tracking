@@ -1,9 +1,11 @@
 ﻿// ReSharper disable EntityFramework.ModelValidation.UnlimitedStringLength
 
+using CsvHelper;
+
 namespace Cts.Domain.DataViews.DataArchiveViews;
 
-[UsedImplicitly(ImplicitUseTargetFlags.Members)]
-public class ClosedComplaintAction
+[CsvRecord]
+public partial record ClosedComplaintAction
 {
     public int ComplaintId { get; set; }
     public DateOnly ActionDate { get; set; }
