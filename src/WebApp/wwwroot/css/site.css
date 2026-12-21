@@ -336,6 +336,25 @@ footer a[target]::after, a[target].no-external-link::after {
     --callout-border: var(--bs-danger-border-subtle);
 }
 
+/* Notifications 
+-------------------------------------------------- */
+.gaepdit-notifications {
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+    margin-bottom: .25rem;
+    color: var(--bs-warning-text-emphasis, inherit);
+    background-color: var(--bs-warning-bg-subtle, var(--bs-gray-200));
+    border-left: 0.25rem solid var(--bs-warning-border-subtle, var(--bs-gray-400));
+}
+
+.gaepdit-notifications ul {
+    margin: 0;
+}
+
+.gaepdit-notifications li {
+    margin: .5rem 0 0;
+}
+
 /* Banner for test site
 -------------------------------------------------- */
 .banner-test-site {
