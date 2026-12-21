@@ -10,6 +10,7 @@
         <PackageReference Include="GaEpd.EmailService" />
         <PackageReference Include="GaEpd.FileService" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect"/>
+        <PackageReference Include="Microsoft.Bcl.Cryptography" />
         <PackageReference Include="Microsoft.Identity.Web" />
         <PackageReference Include="SixLabors.ImageSharp" />
     </ItemGroup>
