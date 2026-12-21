@@ -1,5 +1,8 @@
 ﻿// ReSharper disable EntityFramework.ModelValidation.UnlimitedStringLength
 
+using CsvHelper;
+
 namespace Cts.Domain.DataViews.DataArchiveViews;
 
-public record RecordsCount(string Table, int Count, int Order);
+[CsvRecord]
+public partial record RecordsCount(string Table, int Count, int Order);

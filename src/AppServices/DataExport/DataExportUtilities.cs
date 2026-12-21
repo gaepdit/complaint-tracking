@@ -1,7 +1,5 @@
 ﻿using ClosedXML.Excel;
 using CsvHelper;
-using CsvHelper.Configuration;
-using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 
@@ -47,11 +45,11 @@ public static class DataExportUtilities
     /// <returns>A <see cref="MemoryStream"/> containing the <paramref name="records"/> formatted as CSV.</returns>
     public static async Task<MemoryStream> ToCsvAsync<T>(this IEnumerable<T> records)
     {
-        var config = new CsvConfiguration(CultureInfo.InvariantCulture) { InjectionOptions = InjectionOptions.Escape };
+        var config = new CsvWriterOptions { Injection = CsvInjection.Escape };
         var memoryStream = new MemoryStream();
 
         var streamWriter = new StreamWriter(memoryStream, Encoding.UTF8);
-        var csvWriter = new CsvWriter(streamWriter, config);
+        var csvWriter = CsvWriter.Create(streamWriter, config);
         await using var streamWriterAsyncDisposable = streamWriter.ConfigureAwait(false);
         await using var csvWriterAsyncDisposable = csvWriter.ConfigureAwait(false);
 
