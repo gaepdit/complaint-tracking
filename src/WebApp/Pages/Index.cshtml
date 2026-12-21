@@ -1,11 +1,11 @@
 @page "{handler?}"
 @using Cts.AppServices.Complaints.QueryDto
 @using Cts.WebApp.Platform.PageModelHelpers
+@using Cts.WebApp.Platform.Settings
 @model IndexModel
 @{
     ViewData["Title"] = "Public Complaint Search";
 }
-<vc:notifications />
 
 <div class="row">
     <div class="col-lg-9">
@@ -194,5 +194,13 @@
                 "Received THROUGH Date"
             );
         });
+    </script>
+    <script asp-add-nonce>
+        fetch('@AppSettings.OrgNotificationsApiUrl/current-as-html')
+            .then(response => response.text())
+            .then(html => {
+                const insert = document.querySelector("#main-content .container:first-child");
+                insert.insertAdjacentHTML('afterbegin', html);
+            }).catch(error => console.error('Error: ', error));
     </script>
 }

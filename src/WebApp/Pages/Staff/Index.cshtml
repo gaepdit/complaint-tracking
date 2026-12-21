@@ -1,9 +1,9 @@
 ﻿@page
+@using Cts.WebApp.Platform.Settings
 @model DashboardIndexModel
 @{
     ViewData["Title"] = "Staff Dashboard";
 }
-<vc:notifications />
 
 @if (Model.IsStaff)
 {
@@ -56,4 +56,16 @@
 else
 {
     <p>See your manager to discuss CTS access if needed.</p>
+}
+
+@section Scripts
+{
+    <script asp-add-nonce>
+        fetch('@AppSettings.OrgNotificationsApiUrl/current-as-html')
+            .then(response => response.text())
+            .then(html => {
+                const insert = document.querySelector("#main-content .container:first-child");
+                insert.insertAdjacentHTML('afterbegin', html);
+            }).catch(error => console.error('Error: ', error));
+    </script>
 }

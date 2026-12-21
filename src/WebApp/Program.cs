@@ -1,7 +1,6 @@
 using Cts.AppServices.AutoMapper;
 using Cts.AppServices.ServiceRegistration;
 using Cts.WebApp.Platform.AppConfiguration;
-using Cts.WebApp.Platform.OrgNotifications;
 using Cts.WebApp.Platform.Settings;
 using GaEpd.EmailService.Utilities;
 using ZLogger;
@@ -33,9 +32,6 @@ await builder.ConfigureDataPersistence();
 
 // Configure file storage.
 await builder.ConfigureFileStorage();
-
-// Add organizational notifications.
-builder.Services.AddOrgNotifications();
 
 // Add API documentation.
 builder.Services.AddApiDocumentation();
